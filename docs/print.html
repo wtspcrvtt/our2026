@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Дорога по нашему 2026 — печатная версия</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #2b2a28; background: #fff; }
+
+  .sheet { break-before: page; padding-top: 6mm; }
+  .sheet:first-of-type { break-before: auto; padding-top: 0; }
+
+  /* ---- обложка ---- */
+  .cover { background: #0b1e3d; color: #f4e8cd; min-height: 240mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 16mm 10mm; position: relative; }
+  .cover h1 { font-size: 34pt; letter-spacing: 0.02em; margin: 0 0 8mm; font-weight: 700; }
+  .cover .sub { font-size: 12pt; color: #c9b98a; letter-spacing: 0.06em; }
+  .cover .ornament { color: #d4af6a; font-size: 14pt; margin-top: 10mm; }
+  .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #e8c78a; opacity: 0.8; }
+
+  /* ---- вступление и письмо ---- */
+  .paper { background: #faf6ec; padding: 14mm 12mm; }
+  .paper p { font-size: 12pt; line-height: 1.65; margin: 0 0 8mm; }
+  .letter h2 { font-size: 20pt; margin: 0 0 10mm; font-weight: 700; }
+  .postscript { font-family: 'Segoe Script', 'Caveat', cursive; font-size: 14pt; color: #6b5a44; margin-top: 6mm; }
+  .closing { text-align: center; font-size: 10pt; letter-spacing: 0.12em; color: #755a20; margin-top: 12mm; }
+
+  /* ---- оглавление ---- */
+  .toc h2 { font-size: 20pt; margin: 0 0 8mm; font-weight: 700; }
+  .toc ol { list-style: none; padding: 0; margin: 0; font-size: 12pt; }
+  .toc li { display: flex; align-items: baseline; gap: 4mm; margin-bottom: 5mm; }
+  .toc a { text-decoration: none; color: #2b2a28; }
+  .toc .leader { flex: 1; border-bottom: 1px dotted #b9ab93; }
+  .toc .num::before { content: target-counter(attr(href), page); font-size: 10pt; color: #755a20; }
+
+  /* ---- главы ---- */
+  .chapter h1 { font-size: 26pt; margin: 0; font-weight: 700; text-align: center; }
+  .season { text-align: center; font-size: 9pt; letter-spacing: 0.22em; color: #8a7b5f; margin: 3mm 0 4mm; }
+  .ornament { text-align: center; color: #755a20; font-size: 12pt; margin: 0 0 6mm; }
+  .chapter p { font-size: 12pt; line-height: 1.65; margin: 0 0 6mm; max-width: 150mm; margin-left: auto; margin-right: auto; }
+
+  /* ---- фотоальбом ---- */
+  .gallery { display: grid; gap: 6mm; align-items: start; margin-top: 8mm; }
+  .photo { break-inside: avoid; background: #fff; border: 1px solid #d9d2c2; padding: 4mm 4mm 3mm; box-shadow: 0 1mm 3mm rgba(60, 50, 30, 0.12); margin: 0 auto; }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo figcaption { font-family: 'Segoe Script', 'Caveat', cursive; font-size: 12pt; color: #6b5a44; text-align: center; margin-top: 3mm; }
+
+  /* editorial — колонка по центру */
+  .gallery--editorial { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .gallery--editorial .hero  { width: min(100%, 460px); }
+  .gallery--editorial .mid   { width: min(100%, 320px); }
+  .gallery--editorial .small { width: min(100%, 220px); }
+  .gallery--editorial .strip { width: min(100%, 560px); }
+
+  /* album — асимметричная сетка 3fr/2fr, панорамы во всю ширину */
+  .gallery--album { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .gallery--album .strip { grid-column: 1 / -1; width: min(100%, 640px); justify-self: center; }
+
+  /* feature (август) — hero сверху, плотная сетка */
+  .gallery--feature { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .gallery--feature > .photo:first-child { grid-column: 1 / -1; width: min(100%, 640px); justify-self: center; }
+  .gallery--feature .mid   { grid-column: span 3; }
+  .gallery--feature .small { grid-column: span 2; }
+  .gallery--feature .photo:last-child { grid-column: span 4; }
+</style>
+</head>
+<body>
+
+<!-- ОБЛОЖКА -->
+<section class="sheet cover">
+  <span class="star" style="left:18%; top:22%"></span>
+  <span class="star" style="left:70%; top:14%"></span>
+  <span class="star" style="left:35%; top:64%"></span>
+  <span class="star" style="left:82%; top:58%"></span>
+  <span class="star" style="left:12%; top:78%"></span>
+  <span class="star" style="left:56%; top:36%"></span>
+  <h1>Дорога по нашему 2026</h1>
+  <div class="sub">Один год. Двенадцать глав. Много нашего.</div>
+  <div class="ornament">✦</div>
+</section>
+
+<!-- ОГЛАВЛЕНИЕ -->
+<section class="sheet paper toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#intro">Вступление</a><span class="leader"></span><span class="num" href="#intro"></span></li>
+    <li><a href="#january">Январь — Зима</a><span class="leader"></span><span class="num" href="#january"></span></li>
+    <li><a href="#february">Февраль — Зима</a><span class="leader"></span><span class="num" href="#february"></span></li>
+    <li><a href="#march">Март — Весна</a><span class="leader"></span><span class="num" href="#march"></span></li>
+    <li><a href="#april">Апрель — Весна</a><span class="leader"></span><span class="num" href="#april"></span></li>
+    <li><a href="#may">Май — Весна</a><span class="leader"></span><span class="num" href="#may"></span></li>
+    <li><a href="#june">Июнь — Лето</a><span class="leader"></span><span class="num" href="#june"></span></li>
+    <li><a href="#july">Июль — Лето</a><span class="leader"></span><span class="num" href="#july"></span></li>
+    <li><a href="#august">Август — Море</a><span class="leader"></span><span class="num" href="#august"></span></li>
+    <li><a href="#september">Сентябрь — Осень</a><span class="leader"></span><span class="num" href="#september"></span></li>
+    <li><a href="#october">Октябрь — Осень</a><span class="leader"></span><span class="num" href="#october"></span></li>
+    <li><a href="#november">Ноябрь — Осень</a><span class="leader"></span><span class="num" href="#november"></span></li>
+    <li><a href="#december">Декабрь — Зима</a><span class="leader"></span><span class="num" href="#december"></span></li>
+    <li><a href="#letter">Письмо</a><span class="leader"></span><span class="num" href="#letter"></span></li>
+  </ol>
+</section>
+
+<!-- ВСТУПЛЕНИЕ -->
+<section class="sheet paper" id="intro">
+  <p>Дианочка, мы с тобой как будто всю жизнь вместе. Этот год был полон трудностей и радостей. Я рад, что мы провели его вместе. А сейчас можешь приступить в путь.</p>
+</section>
+
+<!-- ЯНВАРЬ -->
+<section class="sheet paper chapter" id="january">
+  <h1>Январь</h1>
+  <div class="season">ЗИМА</div>
+  <div class="ornament">✦</div>
+  <p>Январь начался с Москвы: мы гуляли по зимнему городу — тихому, светящемуся, нашему.</p>
+  <p>А потом был мой день рождения — и ты была рядом с моей семьёй. Это лучшее, что может случиться с днём рождения.</p>
+  <div class="gallery gallery--editorial">
+    <figure class="photo hero"><img src="/images/january/january-1.jpg" alt=""><figcaption>Москва, январская ночь</figcaption></figure>
+    <figure class="photo mid"><img src="/images/january/january-2.jpg" alt=""><figcaption>3 медведя в галерее</figcaption></figure>
+  </div>
+</section>
+
+<!-- ФЕВРАЛЬ -->
+<section class="sheet paper chapter" id="february">
+  <h1>Февраль</h1>
+  <div class="season">ЗИМА</div>
+  <div class="ornament">✦</div>
+  <p>Февраль — твой день рождения. Я очень хочу, чтобы он был тёплым и светлым.</p>
+  <p>Но этот месяц не совсем так прошёл, как мне хотелось. Если я где-то был неправ — прости меня, зайка.</p>
+  <p>Зато история с кальяном останется нашей смешной легендой этого месяца.</p>
+  <div class="gallery gallery--editorial">
+    <figure class="photo mid"><img src="/images/february/february-1.jpg" alt=""><figcaption>Тебе он понравился</figcaption></figure>
+    <figure class="photo mid"><img src="/images/february/february-2.jpg" alt=""><figcaption>Тот самый кальян</figcaption></figure>
+  </div>
+</section>
+
+<!-- МАРТ -->
+<section class="sheet paper chapter" id="march">
+  <h1>Март</h1>
+  <div class="season">ВЕСНА</div>
+  <div class="ornament">✦</div>
+  <p>В марте я впервые попробовал твой Сан-Себастьян. Я считаю его лучшим.</p>
+  <p>Потом был наш год вместе — и маленький торт, и мы.</p>
+  <p>Мы ходили в Магнит даже тогда, когда это было вверх в гору и далеко.</p>
+  <p>«Хоть и в лестницу, хоть и далеко, зато вместе»</p>
+  <div class="gallery gallery--editorial">
+    <figure class="photo hero"><img src="/images/march/march-1.jpg" alt=""><figcaption>Тот самый Сан-Себастьян</figcaption></figure>
+  </div>
+</section>
+
+<!-- АПРЕЛЬ -->
+<section class="sheet paper chapter" id="april">
+  <h1>Апрель</h1>
+  <div class="season">ВЕСНА</div>
+  <div class="ornament">✦</div>
+  <p>В апреле мы переехали из квартиры. Интернета не стало — зато всё остальное стало лучше.</p>
+  <p>Споры стали реже. Нервы — от универа (я почти не ходил), а домашние битвы за стиральную машину, холодильник и чайник — это уже наша бытовая комедия.</p>
+  <p>Твои трайфлы были отличными.</p>
+  <p>«Ты права, зайка»</p>
+  <div class="gallery gallery--album">
+    <figure class="photo hero"><img src="/images/april/april-1.jpg" alt=""><figcaption>Переезд: коробки и пустые полки</figcaption></figure>
+    <figure class="photo small"><img src="/images/april/april-2.jpg" alt=""><figcaption>Тот самый чайник</figcaption></figure>
+    <figure class="photo mid"><img src="/images/april/april-3.jpg" alt=""><figcaption>Трайфлы</figcaption></figure>
+  </div>
+</section>
+
+<!-- МАЙ -->
+<section class="sheet paper chapter" id="may">
+  <h1>Май</h1>
+  <div class="season">ВЕСНА</div>
+  <div class="ornament">✦</div>
+  <p>Май — курсач. Ты помогла мне, и это было по-настоящему ценно.</p>
+  <p>А ещё ты нарисовала очень крутого Молнию Маквина. Я до сих пор смотрю на этот рисунок с улыбкой.</p>
+  <div class="gallery gallery--editorial">
+    <figure class="photo hero"><img src="/images/may/may-2.jpg" alt=""><figcaption>Молния Маквин — твой шедевр</figcaption></figure>
+    <figure class="photo mid"><img src="/images/may/may-1.jpg" alt=""><figcaption>Наши 0.2%, 0.5%, 1% и 1.5%</figcaption></figure>
+  </div>
+</section>
+
+<!-- ИЮНЬ -->
+<section class="sheet paper chapter" id="june">
+  <h1>Июнь</h1>
+  <div class="season">ЛЕТО</div>
+  <div class="ornament">✦</div>
+  <p>Июнь. У твоих родителей жила Буся — и это было отдельное приключение месяца.</p>
+  <p>Физику я завалил. Обидно, но не конец.</p>
+  <p>Зато был Руки Вверх! Ты поддерживала меня, а ещё у тебя была практика, на которую ты ходила по утрам. Умничка моя.</p>
+  <div class="gallery gallery--album">
+    <figure class="photo strip"><img src="/images/june/june-2.jpg" alt=""><figcaption>Руки Вверх</figcaption></figure>
+    <figure class="photo mid"><img src="/images/june/june-1.jpg" alt=""><figcaption>Буся</figcaption></figure>
+    <figure class="photo small"><img src="/images/june/june-3.jpg" alt=""></figure>
+  </div>
+</section>
+
+<!-- ИЮЛЬ -->
+<section class="sheet paper chapter" id="july">
+  <h1>Июль</h1>
+  <div class="season">ЛЕТО</div>
+  <div class="ornament">✦</div>
+  <p>Июль — бравлик, стажировка и ощущение настоящего лета.</p>
+  <p>Мы вместе болели за Месси и пошли в кино на финальный матч.</p>
+  <div class="gallery gallery--album">
+    <figure class="photo hero"><img src="/images/july/july-2.jpg" alt=""><figcaption>Мы болели за Месси</figcaption></figure>
+    <figure class="photo small"><img src="/images/july/july-1.jpg" alt=""><figcaption>Бравлик</figcaption></figure>
+    <figure class="photo mid"><img src="/images/july/july-3.jpg" alt=""><figcaption>моя практика</figcaption></figure>
+  </div>
+</section>
+
+<!-- АВГУСТ -->
+<section class="sheet paper chapter" id="august">
+  <h1>Август</h1>
+  <div class="season">МОРЕ</div>
+  <div class="ornament">✦</div>
+  <p>Август — самый важный месяц нашего года. Первая поездка к морю вместе.</p>
+  <p>Мы проснулись с видом на горы, купались, ты научилась плавать, гуляли вечером. Самый живой и активный месяц.</p>
+  <div class="gallery gallery--feature">
+    <figure class="photo hero"><img src="/images/august/august-1.jpg" alt=""><figcaption>Вид с балкона на горы</figcaption></figure>
+    <figure class="photo mid"><img src="/images/august/august-2.jpg" alt=""><figcaption>Пляж</figcaption></figure>
+    <figure class="photo mid"><img src="/images/august/august-3.jpg" alt=""><figcaption>Попробовали напиточки</figcaption></figure>
+    <figure class="photo mid"><img src="/images/august/august-5.jpg" alt=""><figcaption>В Сочи парк сгоняли</figcaption></figure>
+    <figure class="photo mid"><img src="/images/august/august-8.jpg" alt=""><figcaption>Мы и весь город под нами</figcaption></figure>
+    <figure class="photo small"><img src="/images/august/august-6.jpg" alt=""><figcaption>Сочи-парк лучшее фото</figcaption></figure>
+    <figure class="photo small"><img src="/images/august/august-4.jpg" alt=""><figcaption>Твой десертик</figcaption></figure>
+    <figure class="photo small"><img src="/images/august/august-7.jpg" alt=""><figcaption>Закопал тебя</figcaption></figure>
+    <figure class="photo small"><img src="/images/august/august-9.jpg" alt=""><figcaption>Мило валялись</figcaption></figure>
+    <figure class="photo small"><img src="/images/august/august-10.jpg" alt=""><figcaption>Последний денек там</figcaption></figure>
+  </div>
+</section>
+
+<!-- СЕНТЯБРЬ -->
+<section class="sheet paper chapter" id="september">
+  <h1>Сентябрь</h1>
+  <div class="season">ОСЕНЬ</div>
+  <div class="ornament">✦</div>
+  <p>Сентябрь — возвращение к обычной жизни после моря и лета. Резко, но мы справились.</p>
+  <p>Roblox, я переустановил Windows для тебя — и жизнь снова пошла своим чередом.</p>
+  <div class="gallery gallery--editorial">
+    <figure class="photo mid"><img src="/images/september/september-1.jpg" alt=""><figcaption>Тупо ты выбирала скин</figcaption></figure>
+  </div>
+</section>
+
+<!-- ОКТЯБРЬ -->
+<section class="sheet paper chapter" id="october">
+  <h1>Октябрь</h1>
+  <div class="season">ОСЕНЬ</div>
+  <div class="ornament">✦</div>
+  <p>В октябре ты обогнала меня по кубкам в Brawl Stars. Столько праймов — я тобой горжусь.</p>
+  <p>Мы вместе доставляли Wildberries и играли в теннис.</p>
+  <p>«Умничка моя»</p>
+  <div class="gallery gallery--editorial">
+    <figure class="photo hero"><img src="/images/october/october-1.jpg" alt=""><figcaption>Ты близко к 30к кубков</figcaption></figure>
+    <figure class="photo mid"><img src="/images/october/october-2.jpg" alt=""><figcaption>Доставляли ВБ вместе</figcaption></figure>
+  </div>
+</section>
+
+<!-- НОЯБРЬ -->
+<section class="sheet paper chapter" id="november">
+  <h1>Ноябрь</h1>
+  <div class="season">ОСЕНЬ</div>
+  <div class="ornament">✦</div>
+  <p>Ты купила ноутбук. Мы выбирали его вместе; ты немного боялась, но всё сложилось хорошо.</p>
+  <p>Мы наконец поиграли в PUBG и Sims со всеми дополнениями.</p>
+  <p>А ещё ты помогала мне с университетскими отработками — я из-за них нервничал (иногда ловлю себя на этом).</p>
+  <p>Букет был зимний, а история про тюль, гирлянду и крючки — отдельное приключение.</p>
+  <div class="gallery gallery--album">
+    <figure class="photo hero"><img src="/images/november/november-4.jpg" alt=""><figcaption>Зимний букетик твой)</figcaption></figure>
+    <figure class="photo mid"><img src="/images/november/november-2.jpg" alt=""><figcaption>Отработочки</figcaption></figure>
+    <figure class="photo small"><img src="/images/november/november-1.jpg" alt=""><figcaption>Симс на новом ноуте</figcaption></figure>
+    <figure class="photo small"><img src="/images/november/november-3.jpg" alt=""><figcaption>Красивая гирлянда</figcaption></figure>
+  </div>
+</section>
+
+<!-- ДЕКАБРЬ -->
+<section class="sheet paper chapter" id="december">
+  <h1>Декабрь</h1>
+  <div class="season">ЗИМА</div>
+  <div class="ornament">✦</div>
+  <p>Декабрь — Stardew Valley с модами. Мне очень нравится играть в неё с тобой.</p>
+  <p>Мы наконец повесили шторы. Ты была права — с ними намного лучше.</p>
+  <p>И я смог подарить тебе розу. Мне она нравится, и, кажется, тебе тоже.</p>
+  <p>Ты снова приготовила сан-себастьян — и это было великолепно.</p>
+  <div class="gallery gallery--album">
+    <figure class="photo strip"><img src="/images/december/december-1.jpg" alt=""><figcaption>Наша ферма в Stardew Valley</figcaption></figure>
+    <figure class="photo hero"><img src="/images/december/december-3.jpg" alt=""><figcaption>Роза для тебя</figcaption></figure>
+    <figure class="photo mid"><img src="/images/december/december-2.jpg" alt=""><figcaption>Новогодний вайб</figcaption></figure>
+    <figure class="photo small"><img src="/images/december/december-4.jpg" alt=""><figcaption>Ещё один твой Сан-Себастьян</figcaption></figure>
+  </div>
+</section>
+
+<!-- ПИСЬМО -->
+<section class="sheet paper letter" id="letter">
+  <h2>Письмо</h2>
+  <p>Спасибо за этот год.</p>
+  <p>Именно в нем я начал понимать, что хочу от жизни просто быть с тобой рядом и наслаждаться ей вместе с тобой.</p>
+  <p>Мне стали немного безразличны некоторые проблемы. Они временны, а мы с тобой любим друг друга больше, чем они нам мешают.</p>
+  <div class="postscript">И я хочу, чтобы впереди у нас было ещё много таких лет.<br>Твой зайка ♡</div>
+  <div class="closing">Конец 2026 года. Но не нашей истории.</div>
+</section>
+
+</body>
+</html>

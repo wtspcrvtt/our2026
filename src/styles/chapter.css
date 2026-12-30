@@ -1,0 +1,235 @@
+/* Страницы глав: сезонные темы, «разворот» книги, полароиды. */
+
+.chapter {
+  background: var(--paper);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(26px, 4vw, 48px) clamp(18px, 4vw, 44px);
+}
+
+/* Сезонные темы — только цвет и лёгкий тон, без тяжёлых слоёв */
+.chapter[data-theme='winter']      { --accent: #37567c; --tint: #e7edf4; }
+.chapter[data-theme='spring']      { --accent: #6f8f6a; --tint: #ecf3e6; }
+.chapter[data-theme='summer']      { --accent: #8a9a5b; --tint: #f4efdf; }
+.chapter[data-theme='sea']         { --accent: #2e7ea6; --tint: #e8f1f6; --sand: #d9b98c; }
+.chapter[data-theme='autumn']      { --accent: #a9743f; --tint: #f5eadb; }
+.chapter[data-theme='winter-end']  { --accent: #1d3a5f; --tint: #eef2f7; --gold-deep: #b4903f; }
+
+.chapter-head {
+  text-align: center;
+  margin-bottom: clamp(18px, 3vw, 30px);
+}
+
+.chapter-season {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 6px 0 12px;
+}
+
+.chapter-month {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+
+.chapter-month::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.55;
+  margin: 10px auto 0;
+}
+
+/* Разворот: текст слева, фото справа на широких экранах */
+.chapter-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+}
+
+/* Feature-глава (август): текст на всю ширину, галерея под ним */
+.chapter--feature .chapter-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  .chapter-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chapter-text p {
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+  line-height: 1.8;
+  margin: 0 0 16px;
+}
+
+.chapter-text .quote-line {
+  font-family: var(--font-hand);
+  font-size: clamp(1.3rem, 3.4vw, 1.7rem);
+  color: var(--ink-soft);
+  margin: 18px 0;
+}
+
+/* ---------- Полароиды и галереи ---------- */
+
+.collage {
+  display: grid;
+  gap: clamp(14px, 2.5vw, 26px);
+  align-items: start;
+}
+
+.polaroid {
+  background: #fffdf8;
+  padding: 10px 10px 34px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-soft);
+  margin: 0;
+  /* Наклон задаётся переменной, чтобы анимация появления его не перезаписывала */
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.polaroid img {
+  display: block;
+  border-radius: 2px;
+  width: 100%;
+  height: auto; /* исходные пропорции фото сохраняются, обрезки нет */
+}
+
+.polaroid figcaption {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Мягкие наклоны «приклеенных» фото — через --tilt, без конфликта с анимацией */
+.collage .polaroid:nth-child(odd)  { --tilt: -0.9deg; }
+.collage .polaroid:nth-child(even) { --tilt: 0.7deg; }
+
+/* Панорамы и главная фотография — почти без наклона */
+.polaroid--strip,
+.gallery--feature > .polaroid:first-child { --tilt: -0.3deg; }
+
+/* ---------- Композиция A: editorial (1–2 фото рядом с текстом) ---------- */
+
+.gallery--editorial {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.gallery--editorial .polaroid--hero  { width: min(100%, 460px); }
+.gallery--editorial .polaroid--mid   { width: min(100%, 320px); }
+.gallery--editorial .polaroid--small { width: min(100%, 220px); }
+.gallery--editorial .polaroid--strip { width: min(100%, 560px); }
+
+/* ---------- Композиция B: album (3–4 фото, асимметричная сетка) ---------- */
+
+.gallery--album {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.gallery--album .polaroid { width: 100%; }
+
+/* Панорама первым кадром занимает всю ширину разворота */
+.gallery--album .polaroid--strip {
+  grid-column: 1 / -1;
+  max-width: 640px;
+  justify-self: center;
+}
+
+/* ---------- Композиция C: feature (август) ---------- */
+
+.gallery--feature {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-flow: dense;
+}
+
+.gallery--feature .polaroid { width: 100%; }
+
+/* Главная фотография — крупно и по центру над сеткой */
+.gallery--feature > .polaroid:first-child {
+  grid-column: 1 / -1;
+  max-width: 680px;
+  justify-self: center;
+}
+
+.gallery--feature .polaroid--mid   { grid-column: span 3; }
+.gallery--feature .polaroid--small { grid-column: span 2; }
+.gallery--feature .polaroid--strip,
+.gallery--feature .polaroid--hero:not(:first-child) { grid-column: 1 / -1; max-width: 640px; justify-self: center; }
+
+/* Последнее фото закрывает ряд плотно (2 + 4 = 6 колонок), без дырки справа */
+.gallery--feature .polaroid:last-child { grid-column: span 4; }
+
+/* ---------- Появление фото ---------- */
+
+.collage .polaroid {
+  animation: photo-in 0.6s ease both;
+}
+
+.collage .polaroid:nth-child(1) { animation-delay: 0.15s; }
+.collage .polaroid:nth-child(2) { animation-delay: 0.3s; }
+.collage .polaroid:nth-child(3) { animation-delay: 0.45s; }
+.collage .polaroid:nth-child(4) { animation-delay: 0.6s; }
+.collage .polaroid:nth-child(n+5) { animation-delay: 0.75s; }
+
+@keyframes photo-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97) rotate(var(--tilt, 0deg)); }
+  to   { opacity: 1; transform: translateY(0) scale(1) rotate(var(--tilt, 0deg)); }
+}
+
+/* ---------- Мобильная адаптация галерей ---------- */
+
+@media (max-width: 700px) {
+  /* feature на мобильном: главная фото во всю ширину, остальные в две колонки */
+  .gallery--feature { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery--feature .polaroid--mid   { grid-column: span 1; }
+  .gallery--feature .polaroid--small { grid-column: span 1; }
+  .gallery--feature .polaroid:last-child { grid-column: 1 / -1; max-width: 420px; justify-self: center; }
+}
+
+@media (max-width: 560px) {
+  /* album на мобильном — вертикальная колонка, панорамы во всю ширину */
+  .gallery--album { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .gallery--album .polaroid--hero,
+  .gallery--album .polaroid--mid  { width: min(100%, 420px); }
+  .gallery--album .polaroid--small { width: min(100%, 300px); }
+}
+
+/* ---------- Морская тема августа ---------- */
+
+.chapter--sea .chapter-head {
+  background: linear-gradient(180deg, #bcd7ea 0%, var(--tint) 100%);
+  border-radius: 12px;
+  padding: 18px 14px 14px;
+}
+
+.chapter--sea .chapter-month::after {
+  background: linear-gradient(90deg, var(--accent), var(--sand));
+  opacity: 0.8;
+}
+
+.chapter--sea .collage {
+  background: linear-gradient(180deg, rgba(46, 126, 166, 0.08), rgba(217, 185, 140, 0.12));
+  border-radius: 12px;
+  padding: 14px;
+}
+
+/* Пустая глава (нет фото) — красивая текстовая композиция */
+.chapter-empty {
+  text-align: center;
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  padding: 20px 10px;
+}

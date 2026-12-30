@@ -1,0 +1,346 @@
+/* Обложка, оболочка книги, навигация, оглавление, вступление и письмо. */
+
+.book-app {
+  position: relative;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* ---------- Обложка ---------- */
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 90% at 50% 8%, #16305c 0%, var(--navy) 46%, var(--navy-deep) 100%);
+  color: var(--paper);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.cover--leaving {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+/* Звёздное небо: статичные точки + медленное мерцание единиц (дешёво по CPU) */
+.stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  opacity: 0.75;
+}
+
+.star--twinkle {
+  animation: twinkle 6s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
+.cover-inner {
+  position: relative;
+  text-align: center;
+  padding: 24px;
+  max-width: 640px;
+}
+
+.cover-kicker {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 18px;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.cover-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+  color: #cfd8e6;
+  margin: 0 0 34px;
+}
+
+.cover-button {
+  background: transparent;
+  border: 1px solid rgba(217, 180, 140, 0.55);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  padding: 14px 34px;
+  border-radius: 999px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.cover-button:hover {
+  background: rgba(217, 180, 140, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ---------- Оболочка книги (страницы) ---------- */
+
+.shell {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 96px; /* место под панель навигации */
+}
+
+.page-slot {
+  width: 100%;
+  max-width: 1120px;
+  padding: 34px 20px 40px;
+}
+
+/* Перелистывание: лёгкий наклон+сдвиг, без тяжёлой физики */
+.page-slot--fwd {
+  animation: page-in-fwd 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+.page-slot--back {
+  animation: page-in-back 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+@keyframes page-in-fwd {
+  from { opacity: 0; transform: translateX(26px) rotateY(-4deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes page-in-back {
+  from { opacity: 0; transform: translateX(-26px) rotateY(4deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Панель навигации ---------- */
+
+.navbar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(10, 24, 48, 0.82);
+  border: 1px solid rgba(217, 180, 140, 0.35);
+  box-shadow: var(--shadow-soft);
+}
+
+.navbar button {
+  background: transparent;
+  border: none;
+  color: #e8d9c4;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.navbar button:hover {
+  background: rgba(217, 180, 140, 0.15);
+}
+
+.navbar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nav-progress {
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+/* ---------- Оглавление ---------- */
+
+.toc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgba(6, 16, 32, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.toc-panel {
+  width: min(560px, 100%);
+  max-height: min(78vh, 720px);
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-soft);
+  padding: 26px 24px;
+}
+
+.toc-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 0 0 4px;
+}
+
+.toc-sub {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 0 0 18px;
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  transition: background 0.2s ease;
+}
+
+.toc-item:hover {
+  background: rgba(43, 38, 32, 0.06);
+}
+
+.toc-item--current {
+  background: rgba(180, 144, 63, 0.14);
+}
+
+.toc-month {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.toc-season {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.toc-item--current .toc-month::before {
+  content: '✦ ';
+  color: var(--ornament-gold);
+}
+
+/* ---------- Вступление ---------- */
+
+.intro-card {
+  background: var(--paper);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(28px, 5vw, 56px);
+  max-width: 720px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.intro-card p {
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  line-height: 1.75;
+  margin: 0 0 18px;
+}
+
+.intro-button {
+  margin-top: 10px;
+  background: var(--navy);
+  border: none;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  padding: 12px 30px;
+  border-radius: 999px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.intro-button:hover {
+  background: #16305c;
+  transform: translateY(-2px);
+}
+
+/* ---------- Финальное письмо ---------- */
+
+.letter-card {
+  background: var(--paper);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(30px, 6vw, 64px) clamp(22px, 5vw, 56px);
+  max-width: 760px;
+  margin: 40px auto;
+}
+
+.letter-card p {
+  font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+  line-height: 1.8;
+  margin: 0 0 16px;
+}
+
+.letter-postscript {
+  font-family: var(--font-hand);
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  color: var(--ink-soft);
+  margin-top: 26px;
+}
+
+.letter-closing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.6vw, 1.2rem);
+  color: var(--ink-soft);
+}
+
+.letter-closing .ornament {
+  letter-spacing: 0.3em;
+}
+
+/* ---------- Мобильная адаптивность оболочки ---------- */
+
+@media (max-width: 720px) {
+  .navbar {
+    width: calc(100% - 24px);
+    justify-content: space-between;
+  }
+
+  .page-slot {
+    padding: 22px 14px 32px;
+  }
+}
