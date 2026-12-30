@@ -3,7 +3,8 @@
 
 import type { BookData } from '../types';
 
-const img = (month: string, n: number) => `./images/${month}/${month}-${n}.jpg`;
+const img = (month: string, n: number) =>
+  `./images/${month}/${month}-${n}.jpg`;
 
 export const bookData: BookData = {
   coverTitle: 'Дорога по нашему 2026',
